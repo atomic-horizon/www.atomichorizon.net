@@ -1,0 +1,3 @@
+{{- /* mailto: link for every "Start a project" button. */ -}}
+{{- $c := site.Params.contact -}}
+{{- return (printf "mailto:%s?subject=%s" $c.email (replace ($c.subject | default "New project inquiry" | urlquery) "+" "%20")) -}}

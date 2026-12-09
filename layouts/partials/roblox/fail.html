@@ -1,0 +1,14 @@
+{{- /*
+  Reports a Roblox fetch problem.
+  Production builds with params.roblox.strict fail (the live site stays as it is).
+  Everything else warns and falls back to front matter numbers and placeholder art.
+*/ -}}
+{{- $strict := true -}}
+{{- with site.Params.roblox -}}
+  {{- if isset . "strict" -}}{{- $strict = .strict -}}{{- end -}}
+{{- end -}}
+{{- if and hugo.IsProduction $strict -}}
+  {{- errorf "%s. Set params.roblox.strict to false to build with fallbacks instead." . -}}
+{{- else -}}
+  {{- warnf "%s. Using fallbacks." . -}}
+{{- end -}}

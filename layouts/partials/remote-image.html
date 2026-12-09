@@ -1,0 +1,27 @@
+{{- /*
+  Downloads a remote image at build time so the site serves its own copy.
+  Call with: dict "url" <string> "name" <publish path without extension, e.g. "media/the-block-01">
+  Returns an image resource, or false.
+*/ -}}
+{{- $url := .url -}}
+{{- $name := .name -}}
+{{- $img := false -}}
+{{- with $url -}}
+  {{- with try (resources.GetRemote $url) -}}
+    {{- with .Err -}}
+      {{- partial "roblox/fail.html" (printf "Image download failed (%s): %s" $url .) -}}
+    {{- else with .Value -}}
+      {{- if eq .MediaType.MainType "image" -}}
+        {{- $img = . -}}
+        {{- with $name -}}
+          {{- $img = $img | resources.Copy (printf "%s.%s" . $img.MediaType.FirstSuffix.Suffix) -}}
+        {{- end -}}
+      {{- else -}}
+        {{- partial "roblox/fail.html" (printf "Expected an image at %s but got %s" $url .MediaType.Type) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- partial "roblox/fail.html" (printf "Image download returned nothing (%s)" $url) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

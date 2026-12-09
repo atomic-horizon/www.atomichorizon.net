@@ -1,0 +1,29 @@
+{{- /*
+  Returns the image resources for a project page, cover first.
+  Sources, in order: Roblox thumbnails (universeId), then params.cover (a remote URL).
+  Call with: partialCached "project-images.html" <page> <page>.Path
+*/ -}}
+{{- $images := slice -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- with .Params.universeId -}}
+  {{- $data := partialCached "roblox/data.html" "site" -}}
+  {{- with index $data.games (string .) -}}
+    {{- range $i, $url := .thumbs -}}
+      {{- with partial "remote-image.html" (dict "url" $url "name" (printf "media/%s-%02d" $slug (add $i 1))) -}}
+        {{- $images = $images | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- /* Roblox answered but had no finished thumbnail (still rendering, or moderated). */ -}}
+    {{- if not $images -}}
+      {{- partial "roblox/fail.html" (printf "Roblox returned no usable thumbnails for %q" $slug) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $images -}}
+  {{- with .Params.cover -}}
+    {{- with partial "remote-image.html" (dict "url" . "name" (printf "media/%s-01" $slug)) -}}
+      {{- $images = $images | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $images -}}

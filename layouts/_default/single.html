@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="page-head">
+	<div class="wrap">
+		{{- with .Params.label }}
+		<p class="label">{{ . }}</p>
+		{{- end }}
+		<h1 class="page-head__title">{{ .Title }}</h1>
+		{{- with .Description }}
+		<p class="lead">{{ . }}</p>
+		{{- end }}
+	</div>
+</header>
+
+<section class="section">
+	<div class="wrap">
+		<div class="prose">
+			{{ .Content }}
+		</div>
+	</div>
+</section>
+
+{{ partial "cta.html" . }}
+{{ end }}

@@ -1,0 +1,2 @@
+{{- /* Inlines a brand SVG from assets/brand so it can inherit currentColor. Call with the file name. */ -}}
+{{- with resources.Get (printf "brand/%s.svg" .) -}}{{- .Content | safeHTML -}}{{- end -}}

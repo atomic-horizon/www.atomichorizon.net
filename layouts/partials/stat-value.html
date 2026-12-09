@@ -1,0 +1,34 @@
+{{- /*
+  Resolves one stat to its display value.
+
+  Call with: dict "stat" <stat> "page" <project page or nil>
+
+  A stat is either static (value) or live:
+    live:     visits | favorites | rating | playing | members
+    of:       project file name, e.g. "combat-arena" (defaults to the current project)
+    fallback: shown when Roblox can't be reached
+*/ -}}
+{{- $stat := .stat -}}
+{{- $page := .page -}}
+{{- $value := $stat.value | default $stat.fallback | default "" -}}
+{{- with $stat.live -}}
+  {{- $data := partialCached "roblox/data.html" "site" -}}
+  {{- if eq . "members" -}}
+    {{- if gt $data.members 0.0 -}}{{- $value = partial "roblox/count.html" $data.members -}}{{- end -}}
+  {{- else -}}
+    {{- with $stat.of -}}{{- $page = site.GetPage (printf "/projects/%s" .) -}}{{- end -}}
+    {{- $universe := "" -}}
+    {{- with $page -}}{{- with .Params.universeId -}}{{- $universe = string . -}}{{- end -}}{{- end -}}
+    {{- with index $data.games $universe -}}
+      {{- $n := index . $stat.live -}}
+      {{- if $n -}}
+        {{- if eq $stat.live "rating" -}}
+          {{- $value = printf "%.0f%%" $n -}}
+        {{- else -}}
+          {{- $value = partial "roblox/count.html" $n -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $value -}}

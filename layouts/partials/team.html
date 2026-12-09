@@ -1,0 +1,24 @@
+{{- /* Team grid. Headshots come from Roblox at build time; initials are the fallback. */ -}}
+{{- $data := partialCached "roblox/data.html" "site" -}}
+<ul class="team">
+	{{- range $i, $m := site.Data.team }}
+	{{- $photo := false -}}
+	{{- with index $data.avatars (string $m.robloxId) -}}{{- $photo = partial "remote-image.html" (dict "url" . "name" (printf "media/team/%s" ($m.name | urlize))) -}}{{- end }}
+	<li data-reveal style="--i:{{ $i }}">
+		<a class="member" href="https://www.roblox.com/users/{{ $m.robloxId }}/profile" target="_blank" rel="noopener">
+			<span class="member__photo">
+				{{- with $photo -}}
+				{{- $a := .Resize (printf "320x %s q82" (cond hugo.IsExtended "webp" "jpg")) -}}
+				<img src="{{ $a.RelPermalink }}" width="{{ $a.Width }}" height="{{ $a.Height }}" alt="" loading="lazy" decoding="async">
+				{{- else -}}
+				{{ substr $m.name 0 1 | upper }}
+				{{- end -}}
+			</span>
+			<span>
+				<span class="member__name">{{ $m.name }}</span>
+				<span class="member__role">{{ $m.role }}</span>
+			</span>
+		</a>
+	</li>
+	{{- end }}
+</ul>

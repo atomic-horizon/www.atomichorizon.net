@@ -1,0 +1,15 @@
+{{- /* 401433331 -> "401M+", 14320484 -> "14M+", 5954502 -> "5.9M+", 834142 -> "834K+" */ -}}
+{{- $n := float . -}}
+{{- $s := "" -}}
+{{- if ge $n 1e9 -}}
+  {{- $s = printf "%.1fB+" (div (math.Floor (div $n 1e8)) 10.0) -}}
+{{- else if ge $n 1e7 -}}
+  {{- $s = printf "%.0fM+" (math.Floor (div $n 1e6)) -}}
+{{- else if ge $n 1e6 -}}
+  {{- $s = printf "%.1fM+" (div (math.Floor (div $n 1e5)) 10.0) -}}
+{{- else if ge $n 1e4 -}}
+  {{- $s = printf "%.0fK+" (math.Floor (div $n 1e3)) -}}
+{{- else -}}
+  {{- $s = lang.FormatNumber 0 $n -}}
+{{- end -}}
+{{- return $s -}}

@@ -1,0 +1,77 @@
+{{- /*
+  Live Roblox data for the whole site, fetched once per build.
+
+  Returns:
+    games:   map of universeId -> dict(visits, favorites, playing, rating, thumbs)
+    members: community member count for params.roblox.groupId (0 when unknown)
+    avatars: map of userId -> headshot URL
+
+  Call with: partialCached "roblox/data.html" "site"
+*/ -}}
+{{- $cfg := site.Params.roblox -}}
+
+{{- $ids := slice -}}
+{{- range where site.RegularPages "Section" "projects" -}}
+  {{- with .Params.universeId -}}{{- $ids = $ids | append (string .) -}}{{- end -}}
+{{- end -}}
+{{- $idList := delimit $ids "," -}}
+
+{{- $games := dict -}}
+{{- if $ids -}}
+  {{- /* Visits, favorites, concurrent players */ -}}
+  {{- with partial "roblox/json.html" (printf "%s/v1/games?universeIds=%s" $cfg.gamesApi $idList) -}}
+    {{- range .data -}}
+      {{- $id := printf "%.0f" (float .id) -}}
+      {{- $games = merge $games (dict $id (dict "visits" (float .visits) "favorites" (float .favoritedCount) "playing" (float .playing))) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Like ratio */ -}}
+  {{- with partial "roblox/json.html" (printf "%s/v1/games/votes?universeIds=%s" $cfg.gamesApi $idList) -}}
+    {{- range .data -}}
+      {{- $id := printf "%.0f" (float .id) -}}
+      {{- $up := float .upVotes -}}
+      {{- $total := add $up (float .downVotes) -}}
+      {{- if gt $total 0.0 -}}
+        {{- $rating := math.Round (mul (div $up $total) 100) -}}
+        {{- $games = merge $games (dict $id (merge (index $games $id | default dict) (dict "rating" $rating))) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Experience thumbnails, in the order set on Roblox */ -}}
+  {{- with partial "roblox/json.html" (printf "%s/v1/games/multiget/thumbnails?universeIds=%s&countPerUniverse=10&defaults=true&size=768x432&format=Png&isCircular=false" $cfg.thumbnailsApi $idList) -}}
+    {{- range .data -}}
+      {{- $id := printf "%.0f" (float .universeId) -}}
+      {{- $thumbs := slice -}}
+      {{- range .thumbnails -}}
+        {{- if and (eq .state "Completed") .imageUrl -}}{{- $thumbs = $thumbs | append .imageUrl -}}{{- end -}}
+      {{- end -}}
+      {{- $games = merge $games (dict $id (merge (index $games $id | default dict) (dict "thumbs" $thumbs))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Community size */ -}}
+{{- $members := 0.0 -}}
+{{- with $cfg.groupId -}}
+  {{- with partial "roblox/json.html" (printf "%s/v1/groups/%s" $cfg.groupsApi (string .)) -}}
+    {{- with .memberCount -}}{{- $members = float . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Team headshots */ -}}
+{{- $avatars := dict -}}
+{{- $userIds := slice -}}
+{{- range site.Data.team -}}{{- with .robloxId -}}{{- $userIds = $userIds | append (string .) -}}{{- end -}}{{- end -}}
+{{- if $userIds -}}
+  {{- with partial "roblox/json.html" (printf "%s/v1/users/avatar-headshot?userIds=%s&size=420x420&format=Png&isCircular=false" $cfg.thumbnailsApi (delimit $userIds ",")) -}}
+    {{- range .data -}}
+      {{- if and (eq .state "Completed") .imageUrl -}}
+        {{- $avatars = merge $avatars (dict (printf "%.0f" (float .targetId)) .imageUrl) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "games" $games "members" $members "avatars" $avatars) -}}

@@ -1,0 +1,5 @@
+{{- /*
+  Inline live number for use in content, for example:
+  {{< stat live="visits" of="combat-arena" fallback="400M+" >}}
+*/ -}}
+{{- partial "stat-value.html" (dict "stat" (dict "live" (.Get "live") "of" (.Get "of") "fallback" (.Get "fallback")) "page" .Page) -}}

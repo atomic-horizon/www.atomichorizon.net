@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $mailto := partial "contact-url.html" . -}}
+<header class="page-head page-head--alt">
+	<div class="wrap">
+		<p class="label">{{ .Params.label | default "Contact" }}</p>
+		<h1 class="page-head__title">{{ .Params.headline | default .Title }}</h1>
+		{{- with .Description }}
+		<p class="lead">{{ . }}</p>
+		{{- end }}
+	</div>
+</header>
+
+<section class="section">
+	<div class="wrap contact">
+		<div>
+			<p class="label">Email us</p>
+			<a class="contact__mail" href="{{ $mailto }}">{{ site.Params.contact.email }} {{ partial "icon.html" "arrow" }}</a>
+
+			{{- with .Params.brief }}
+			<div class="contact__brief">
+				<h2 class="h3">{{ .title }}</h2>
+				<ol class="checklist">
+					{{- range .items }}
+					<li><div><b>{{ .title }}</b><span>{{ .text }}</span></div></li>
+					{{- end }}
+				</ol>
+			</div>
+			{{- end }}
+
+			{{- with .Content }}
+			<div class="prose" style="margin-top:40px">{{ . }}</div>
+			{{- end }}
+		</div>
+
+		<aside class="side-cards" aria-label="Other ways to reach us">
+			{{- range .Params.cards }}
+			<div class="side-card">
+				<p class="label">{{ .label }}</p>
+				<h2 class="h3">{{ .title }}</h2>
+				<p>{{ .text }}</p>
+				<a class="link-arrow" href="{{ .url }}" target="_blank" rel="noopener">{{ .link }} {{ partial "icon.html" "external" }}</a>
+			</div>
+			{{- end }}
+		</aside>
+	</div>
+</section>
+{{ end }}

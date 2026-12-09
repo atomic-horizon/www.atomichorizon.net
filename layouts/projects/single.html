@@ -1,54 +1,113 @@
-{{- define "main" }}
+{{ define "main" }}
+{{- $images := partialCached "project-images.html" . .Path -}}
+{{- $cover := false -}}
+{{- with $images -}}{{- $cover = index . 0 -}}{{- end -}}
+{{- $siblings := (where site.RegularPages "Section" "projects").ByWeight -}}
+{{- $next := index $siblings 0 -}}
+{{- range $i, $p := $siblings -}}
+	{{- if eq $p.RelPermalink $.RelPermalink -}}
+		{{- with index $siblings (add $i 1) -}}{{- $next = . -}}{{- end -}}
+	{{- end -}}
+{{- end -}}
 
-<article class="post-single">
-	{{- /* Cover image ABOVE the title */}}
-	{{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" false) }}
+<article>
+	<header class="wrap project-head">
+		<a class="back-link" href="{{ "projects/" | relURL }}">{{ partial "icon.html" "back" }} All work</a>
 
-	<header class="post-header">
-		{{ partial "breadcrumbs.html" . }}
-		<h1 class="post-title entry-hint-parent">
-			{{ .Title }}
-		</h1>
-		{{- if .Description }}
-		<div class="post-description">
-			{{ .Description }}
+		<div class="project-head__grid">
+			<div>
+				{{- with .Params.badge }}
+				<p class="tag tag--flat" style="padding-left:0;box-shadow:none">{{ . }}</p>
+				{{- end }}
+				<h1 class="project-head__title">{{ .Title }}</h1>
+				{{- with .Description }}
+				<p class="lead">{{ . }}</p>
+				{{- end }}
+				<div class="project-head__actions">
+					{{- with .Params.action }}
+					<a class="btn btn--primary" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} {{ partial "icon.html" "external" }}</a>
+					{{- end }}
+					<a class="btn btn--ghost" href="{{ "contact/" | relURL }}">Start a project like this</a>
+				</div>
+			</div>
+
+			<figure class="media{{ if not $cover }} media--placeholder{{ end }}{{ if eq .Params.coverFit "contain" }} media--contain{{ end }}"{{ with .Params.coverBackground }} style="--media-bg:{{ . }}"{{ end }}>
+				{{- with $cover }}
+				{{ partial "image.html" (dict "image" . "alt" (printf "%s on Roblox" $.Title) "sizes" "(min-width: 900px) 50vw, 100vw" "loading" "eager") }}
+				{{- else }}
+				{{ partial "logo.html" "mark" }}
+				{{- end }}
+			</figure>
 		</div>
+
+		{{- with .Params.facts }}
+		<dl class="facts">
+			{{- range . }}
+			<div>
+				<dt>{{ .label }}</dt>
+				<dd>{{ .value }}</dd>
+			</div>
+			{{- end }}
+		</dl>
 		{{- end }}
-		{{- if not (.Param "hideMeta") }}
-		<div class="post-meta">
-			{{- partial "post_meta.html" . -}}
-			{{- partial "translation_list.html" . -}}
-			{{- partial "edit_post.html" . -}}
-			{{- partial "post_canonical.html" . -}}
+
+		{{- with .Params.stats }}
+		<div class="project-stats">
+			{{ partial "stats.html" (dict "stats" . "page" $) }}
 		</div>
 		{{- end }}
 	</header>
 
-	{{- /* ToC intentionally omitted */}}
+	<div class="wrap project-body">
+		<div class="prose">
+			{{ .Content }}
+		</div>
 
-	{{- if .Content }}
-	<div class="post-content">
-		{{- if not (.Param "disableAnchoredHeadings") }}
-		{{- partial "anchored_headings.html" .Content -}}
-		{{- else }}{{ .Content }}{{ end }}
+		<aside class="project-aside">
+			<p class="label">Work with us</p>
+			<h2 class="h3">{{ .Params.pitch.title | default "Planning something similar?" }}</h2>
+			<p>{{ .Params.pitch.text | default "Tell us what you are building and where you are stuck. We will come back with how we would approach it." }}</p>
+			<a class="btn btn--primary" href="{{ "contact/" | relURL }}">Start a project {{ partial "icon.html" "arrow" }}</a>
+		</aside>
 	</div>
-	{{- end }}
 
-	<footer class="post-footer">
-		{{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
-		<ul class="post-tags">
-			{{- range ($.GetTerms $tags) }}
-			<li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+	{{- /* Gallery: everything after the cover. Trimmed so the grid never ends on a lone image. */ -}}
+	{{- $shots := after 1 $images -}}
+	{{- $n := len $shots -}}
+	{{- $cols := 3 -}}
+	{{- if ge $n 6 -}}
+		{{- $shots = first (mul 3 (div $n 3)) $shots -}}
+	{{- else if ge $n 4 -}}
+		{{- $shots = first 4 $shots -}}
+		{{- $cols = 2 -}}
+	{{- else if le $n 2 -}}
+		{{- $cols = 2 -}}
+	{{- end -}}
+	{{- with $shots }}
+	<section class="wrap section section--tight-top" aria-label="Screenshots">
+		<p class="label" style="margin-bottom:24px">In the experience</p>
+		<div class="gallery{{ if eq $cols 2 }} gallery--two{{ end }}">
+			{{- range $i, $img := . }}
+			<figure class="media" data-reveal style="--i:{{ mod $i $cols }}">
+				{{ partial "image.html" (dict "image" $img "alt" (printf "%s screenshot %d" $.Title (add $i 1)) "sizes" (cond (eq $cols 2) "(min-width: 900px) 50vw, 100vw" "(min-width: 900px) 33vw, 50vw")) }}
+			</figure>
 			{{- end }}
-		</ul>
-		{{- if (.Param "ShowPostNavLinks") }}
-		{{- partial "post_nav_links.html" . }}
-		{{- end }}
-	</footer>
-
-	{{- if (.Param "comments") }}
-	{{- partial "comments.html" . }}
+		</div>
+	</section>
 	{{- end }}
 </article>
 
-{{- end }}{{/* end main */}}
+{{- if ne $next.RelPermalink .RelPermalink }}
+<nav class="next-project" aria-label="Next project">
+	<a class="wrap" href="{{ $next.RelPermalink }}">
+		<span>
+			<span class="label">Next project</span>
+			<span class="display next-project__title" style="display:block">{{ $next.Title }}</span>
+		</span>
+		{{ partial "icon.html" "arrow" }}
+	</a>
+</nav>
+{{- end }}
+
+{{ partial "cta.html" . }}
+{{ end }}
