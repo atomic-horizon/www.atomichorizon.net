@@ -1,0 +1,16 @@
+{{- /*
+  Renders a processed, responsive <img>.
+  Call with: dict "image" <resource> "alt" "" "sizes" "" "loading" "lazy|eager"
+*/ -}}
+{{- $img := .image -}}
+{{- $fmt := partial "image-format.html" . -}}
+{{- $full := $img -}}
+{{- if gt $img.Width 1200 -}}
+  {{- $full = $img.Resize (printf "1200x %s q82" $fmt) -}}
+{{- else -}}
+  {{- $full = $img.Process (printf "%s q82" $fmt) -}}
+{{- end -}}
+{{- $small := $full -}}
+{{- if gt $img.Width 480 -}}{{- $small = $img.Resize (printf "480x %s q80" $fmt) -}}{{- end -}}
+<img src="{{ $full.RelPermalink }}"
+	{{- if ne $small.RelPermalink $full.RelPermalink }} srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $full.RelPermalink }} {{ $full.Width }}w" sizes="{{ .sizes | default "(min-width: 960px) 50vw, 100vw" }}"{{ end }} width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ .alt }}" loading="{{ .loading | default "lazy" }}" decoding="async">

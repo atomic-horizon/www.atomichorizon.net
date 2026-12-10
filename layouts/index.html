@@ -1,0 +1,147 @@
+{{ define "body-class" }}home{{ end }}
+
+{{ define "main" }}
+{{- $projects := (where site.RegularPages "Section" "projects").ByWeight -}}
+
+{{- /* Hero */ -}}
+{{- with .Params.hero }}
+<section class="hero">
+	<div class="hero__bg" aria-hidden="true"></div>
+	<div class="wrap">
+		<div class="hero__content">
+			<p class="label">{{ .label }}</p>
+			<h1 class="h1 hero__title">{{ .title }} <span class="accent">{{ .accent }}</span></h1>
+			<p class="lead hero__lead">{{ .lead | markdownify }}</p>
+			<div class="hero__actions">
+				<a class="btn btn--primary" href="{{ "contact/" | relURL }}">Start a project {{ partial "icon.html" "arrow" }}</a>
+				<a class="btn btn--ghost" href="#work">See our work</a>
+			</div>
+		</div>
+
+		{{ partial "stats.html" (dict "stats" $.Params.proof "page" false) }}
+
+		{{- with .note }}
+		<p class="hero__note">
+			<span class="label">{{ .label }}</span>
+			<span>{{ .text }} <a href="{{ .url | relURL }}">{{ .link }}</a></span>
+		</p>
+		{{- end }}
+	</div>
+</section>
+{{- end }}
+
+{{- /* Work */ -}}
+{{- with .Params.work }}
+<section class="section" id="work" aria-labelledby="work-title">
+	<div class="wrap">
+		<header class="section__head section__head--split">
+			<div>
+				<p class="label">{{ .label }}</p>
+				<h2 class="h2" id="work-title" style="margin-top:18px">{{ .title }}</h2>
+				<p class="lead" style="margin-top:20px">{{ .lead }}</p>
+			</div>
+			<a class="link-arrow" href="{{ "projects/" | relURL }}">All work {{ partial "icon.html" "arrow" }}</a>
+		</header>
+
+		<div class="work-grid">
+			{{- range $i, $p := $projects }}
+			{{ partial "project-card.html" (dict "page" $p "feature" (eq $i 0) "index" (cond (eq $i 0) 0 (sub $i 1))) }}
+			{{- end }}
+		</div>
+	</div>
+</section>
+{{- end }}
+
+{{- /* Services */ -}}
+{{- with .Params.services }}
+<section class="section band--paper" id="services" aria-labelledby="services-title">
+	<div class="wrap">
+		<header class="section__head">
+			<p class="label">{{ .label }}</p>
+			<h2 class="h2" id="services-title">{{ .title }}</h2>
+			<p class="lead">{{ .lead }}</p>
+		</header>
+
+		{{- /* Up to four services share one row; more wrap in rows of three. Medium screens use two columns. */ -}}
+		{{- $cols := 3 -}}
+		{{- if le (len .items) 4 -}}{{- $cols = len .items -}}{{- end -}}
+		{{- if lt $cols 1 -}}{{- $cols = 1 -}}{{- end }}
+		<div class="services" style="--service-cols:{{ $cols }}">
+			{{- range $i, $s := .items }}
+			<article class="service" data-reveal style="--i:{{ mod $i $cols }}">
+				<p class="service__index">{{ printf "%02d" (add $i 1) }}</p>
+				<h3 class="h3 service__title">{{ $s.title }}</h3>
+				<p class="service__text">{{ $s.text }}</p>
+			</article>
+			{{- end }}
+		</div>
+	</div>
+</section>
+{{- end }}
+
+{{- /* Why us */ -}}
+{{- with .Params.reasons }}
+<section class="section" id="why" aria-labelledby="why-title">
+	<div class="wrap split">
+		<header class="split__aside">
+			<p class="label">{{ .label }}</p>
+			<h2 class="h2" id="why-title">{{ .title }}</h2>
+			<p class="lead">{{ .lead }}</p>
+		</header>
+
+		<div class="reasons">
+			{{- range $i, $r := .items }}
+			<article class="reason" data-reveal>
+				<p class="reason__index">{{ printf "%02d" (add $i 1) }}</p>
+				<h3 class="h3">{{ $r.title }}</h3>
+				<p class="reason__text">{{ $r.text | markdownify }}</p>
+			</article>
+			{{- end }}
+		</div>
+	</div>
+</section>
+{{- end }}
+
+{{- /* Process */ -}}
+{{- with .Params.process }}
+<section class="section band--surface" id="process" aria-labelledby="process-title">
+	<div class="wrap">
+		<header class="section__head">
+			<p class="label">{{ .label }}</p>
+			<h2 class="h2" id="process-title">{{ .title }}</h2>
+			<p class="lead">{{ .lead }}</p>
+		</header>
+
+		<ol class="steps">
+			{{- range $i, $s := .steps }}
+			<li class="step" data-reveal style="--i:{{ $i }}">
+				<p class="step__index">Step {{ printf "%02d" (add $i 1) }}</p>
+				<h3 class="h3 step__title">{{ $s.title }}</h3>
+				<p class="step__text">{{ $s.text }}</p>
+			</li>
+			{{- end }}
+		</ol>
+	</div>
+</section>
+{{- end }}
+
+{{- /* Team */ -}}
+{{- with .Params.team }}
+<section class="section" id="team" aria-labelledby="team-title">
+	<div class="wrap">
+		<header class="section__head section__head--split">
+			<div>
+				<p class="label">{{ .label }}</p>
+				<h2 class="h2" id="team-title" style="margin-top:18px">{{ .title }}</h2>
+				<p class="lead" style="margin-top:20px">{{ .lead }}</p>
+			</div>
+			<a class="link-arrow" href="{{ "about/" | relURL }}">About the studio {{ partial "icon.html" "arrow" }}</a>
+		</header>
+
+		{{ partial "team.html" . }}
+	</div>
+</section>
+{{- end }}
+
+{{ partial "cta.html" . }}
+{{ end }}

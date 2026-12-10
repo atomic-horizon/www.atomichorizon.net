@@ -1,0 +1,32 @@
+{{- /* Call with: dict "page" <project> "feature" <bool> "index" <int> "level" <heading level, default 3> */ -}}
+{{- $p := .page -}}
+{{- $h := printf "h%d" (int (.level | default 3)) -}}
+{{- $images := partialCached "project-images.html" $p $p.Path -}}
+{{- $cover := false -}}
+{{- with $images -}}{{- $cover = index . 0 -}}{{- end -}}
+<article class="card{{ if .feature }} card--feature{{ end }}" data-reveal style="--i:{{ .index | default 0 }}">
+	<div class="card__media media{{ if not $cover }} media--placeholder{{ end }}{{ if eq $p.Params.coverFit "contain" }} media--contain{{ end }}"{{ with $p.Params.coverBackground }} style="--media-bg:{{ . }}"{{ end }}>
+		{{- with $cover }}
+		{{ partial "image.html" (dict "image" . "alt" (printf "%s on Roblox" $p.Title) "sizes" (cond $.feature "(min-width: 960px) 60vw, 100vw" "(min-width: 960px) 33vw, (min-width: 620px) 50vw, 100vw")) }}
+		{{- else }}
+		{{ partial "logo.html" "mark" }}
+		{{- end }}
+	</div>
+	{{- with $p.Params.badge }}
+	<span class="tag card__tag">{{ . }}</span>
+	{{- end }}
+	<div class="card__body">
+		{{ printf "<%s class=\"card__title\">" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a> {{ partial "icon.html" "arrow" }}{{ printf "</%s>" $h | safeHTML }}
+		<p class="card__text">{{ $p.Description }}</p>
+		{{- with $p.Params.stats }}
+		<p class="card__meta">
+			{{- range first 3 . }}
+			<span><b>{{ partial "stat-value.html" (dict "stat" . "page" $p) }}</b> {{ .label }}</span>
+			{{- end }}
+		</p>
+		{{- end }}
+		{{- if .feature }}
+		<span class="link-arrow card__more">View project {{ partial "icon.html" "arrow" }}</span>
+		{{- end }}
+	</div>
+</article>

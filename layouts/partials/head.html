@@ -1,0 +1,65 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := printf "%s | %s" .Title site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s | %s" site.Title (strings.TrimSuffix "." site.Params.tagline) -}}
+{{- end -}}
+{{- $description := .Description | default site.Params.description | plainify -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- /* Previews (hugo server, a shared tunnel) must never be indexed. */}}
+{{- if not hugo.IsProduction }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+<meta name="theme-color" content="{{ site.Params.themeColor }}">
+<meta name="color-scheme" content="dark">
+
+{{- /* Fonts are self-hosted. Preload the two that render above the fold. */}}
+<link rel="preload" href="{{ "fonts/space-grotesk-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/space-mono-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+
+{{- /* Social cards. Project pages use their cover; everything else uses the brand card. */}}
+{{- $card := site.Params.ogImage | absURL -}}
+{{- $cardW := 1200 -}}
+{{- $cardH := 630 -}}
+{{- if and .IsPage (eq .Section "projects") -}}
+  {{- with partialCached "project-images.html" . .Path -}}
+    {{- with index . 0 -}}
+      {{- $cover := .Process "jpg q85" -}}
+      {{- $card = $cover.Permalink -}}
+      {{- $cardW = $cover.Width -}}
+      {{- $cardH = $cover.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:image" content="{{ $card }}">
+<meta property="og:image:width" content="{{ $cardW }}">
+<meta property="og:image:height" content="{{ $cardH }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $card }}">
+
+{{- if .IsHome }}
+{{- $sameAs := slice -}}
+{{- range site.Params.social -}}{{- $sameAs = $sameAs | append .url -}}{{- end }}
+<script type="application/ld+json">
+{{- dict "@context" "https://schema.org" "@type" "Organization" "name" site.Title "url" site.BaseURL "logo" ("android-chrome-512x512.png" | absURL) "description" site.Params.description "email" site.Params.contact.email "sameAs" $sameAs | jsonify | safeJS -}}
+</script>
+{{- end }}
+
+<script>document.documentElement.classList.replace('no-js', 'js')</script>

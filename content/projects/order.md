@@ -1,12 +1,35 @@
 +++
 title = 'Order'
-[cover]
-  image = 'https://raw.githubusercontent.com/atomic-horizon/order/gh-pages/img/embed_banner.png'
-  alt = 'Order banner'
-  relative = false
-+++
+description = 'Our open-source module-loader framework for Roblox, with cyclic dependency support, fast lookups, and a customizable initialization pipeline.'
+weight = 40
+badge = 'Open source'
+# Remote image, downloaded and resized at build time.
+cover = 'https://raw.githubusercontent.com/atomic-horizon/order/gh-pages/img/embed_banner.png'
+# The banner is a wide strip, so letterbox it on its own background instead of cropping.
+coverFit = 'contain'
+coverBackground = '#222222'
 
-<a class="project-cta" href="https://order.atomichorizon.net/" target="_blank" rel="noopener">Get started with Order →</a>
+[action]
+  label = 'Get started with Order'
+  url = 'https://order.atomichorizon.net/'
+
+[[facts]]
+  label = 'Type'
+  value = 'Open-source framework'
+[[facts]]
+  label = 'Language'
+  value = 'Luau'
+[[facts]]
+  label = 'Used in'
+  value = 'Combat Arena'
+[[facts]]
+  label = 'Price'
+  value = 'Free for any Roblox developer'
+
+[pitch]
+  title = 'Need engineering help?'
+  text = 'We take on architecture, multiplayer systems, and tooling work for other Roblox teams. Tell us what you are stuck on.'
++++
 
 Order is a configurable module-loader framework for Roblox, featuring fast lookups, cyclic dependency support, and a fully customizable initialization pipeline. It powers the architecture behind Combat Arena and is freely available for any Roblox developer to use.
 

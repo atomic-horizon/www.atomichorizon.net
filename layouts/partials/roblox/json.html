@@ -1,0 +1,13 @@
+{{- /* Fetches a JSON endpoint. Returns the decoded value, or false when it can't be reached. */ -}}
+{{- $url := . -}}
+{{- $result := false -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- with .Err -}}
+    {{- partial "roblox/fail.html" (printf "Roblox request failed (%s): %s" $url .) -}}
+  {{- else with .Value -}}
+    {{- $result = .Content | transform.Unmarshal -}}
+  {{- else -}}
+    {{- partial "roblox/fail.html" (printf "Roblox request returned nothing (%s)" $url) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

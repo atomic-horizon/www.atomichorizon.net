@@ -1,68 +1,75 @@
 baseURL: https://www.atomichorizon.net/
-languageCode: en-us
 title: Atomic Horizon
-theme: PaperMod
-sectionPagesMenu: main
-copyright: © Atomic Horizon LLC
+copyright: Atomic Horizon LLC
+enableRobotsTXT: true
+disableHugoGeneratorInject: true
+disableKinds:
+  - taxonomy
+  - term
+  - rss
+
 params:
-  env: production
-  description: "Atomic Horizon is a game studio building experiences and tools on the Roblox platform."
-  author:
-    name: Atomic Horizon
-  hideAuthor: true
-  defaultTheme: dark
-  disableThemeToggle: true
-  label:
-    text: "Atomic Horizon"
-    icon: images/logo.png
-    iconHeight: 32
-    iconWidth: 32
-  ShowShareButtons: false
-  displayFullLangName: true
-  ShowPostNavLinks: false
-  ShowBreadCrumbs: false
-  ShowCodeCopyButtons: true
-  ShowRssButtonInSectionTermList: false
-  ShowAllPagesInArchive: true
-  ShowPageNums: true
-  ShowToc: true
-  images:
-    - images/logo.png
-  profileMode:
-    enabled: true
-    title: " "
-    imageUrl: images/logo.png
-    imageTitle: Atomic Horizon Logo
-    imageWidth: 140
-    imageHeight: 140
-    buttons:
-      - name: Our Projects
-        url: projects
-      - name: About Us
-        url: about
-  homeInfoParams:
-    Title: ""
-    Content: "\n"
-  socialIcons:
-    - name: github
-      title: View our team on Github
+  # Used for <meta name="description"> and social cards when a page has none.
+  description: "Atomic Horizon is a Roblox game studio and development partner. We built Combat Arena and work with partners to design, build, and run experiences on Roblox."
+  tagline: Roblox game studio and development partner.
+  themeColor: "#181818"
+  # Social card image, relative to /static.
+  ogImage: og.jpg
+
+  # Every "Start a project" button and the contact page point here.
+  contact:
+    email: hello@atomichorizon.net
+    subject: New project inquiry
+
+  social:
+    - name: Roblox
+      url: https://www.roblox.com/communities/13911975/Atomic-Horizon
+    - name: GitHub
       url: https://github.com/atomic-horizon
-    - name: Discord
-      title: Join the Discord community for Combat Arena
-      url: https://discord.gg/5D2BEuwKdr
     - name: X
-      title: Follow us on X/Twitter
       url: https://x.com/PlayCombatArena
-  assets:
-    favicon: "/static/favicon.ico"
-    disableHLJS: true
-    theme_color: "#f97316"
+    - name: Discord
+      url: https://discord.gg/5D2BEuwKdr
+
+  # Live numbers and imagery are pulled from Roblox's public APIs at build time.
+  # See README.md ("Live Roblox data").
+  roblox:
+    groupId: "13911975"
+    gamesApi: https://games.roblox.com
+    thumbnailsApi: https://thumbnails.roblox.com
+    groupsApi: https://groups.roblox.com
+    # true: a production build fails if Roblox can't be reached, so a deploy
+    # never replaces the live site with placeholder images.
+    # false: fall back to the numbers in front matter and placeholder art.
+    strict: true
+
+# Templates rely on features from Hugo 0.141 onwards.
+module:
+  hugoVersion:
+    min: "0.141.0"
+
+menus:
+  main:
+    - name: Work
+      pageRef: /projects
+      weight: 10
+    - name: Services
+      url: /#services
+      weight: 20
+    - name: Studio
+      pageRef: /about
+      weight: 30
+
+# Roblox responses are cached between local builds. Refresh them twice a day
+# so numbers on a local preview don't go stale. (CI starts from an empty cache.)
+caches:
+  getresource:
+    maxAge: 12h
+
 markup:
   goldmark:
     renderer:
       unsafe: true
   highlight:
-    noClasses: false
-services:
-  x:
-    disableInlineCSS: true
+    noClasses: true
+    style: github-dark

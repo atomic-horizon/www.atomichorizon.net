@@ -1,5 +1,4 @@
 +++
-title = 'Projects'
+title = 'Work'
+description = 'Our own games, the work we do with partners, and the open-source tools behind both.'
 +++
-
-At Atomic Horizon we build games and the tools that power them. Check out our latest projects below!

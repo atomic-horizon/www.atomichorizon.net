@@ -1,0 +1,46 @@
+{{- $projects := (where site.RegularPages "Section" "projects").ByWeight -}}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="{{ "" | relURL }}" aria-label="{{ site.Title }} home">{{ partial "logo.html" "lockup" }}</a>
+        <p>{{ site.Params.tagline }}</p>
+        <a class="site-footer__mail" href="{{ partial "contact-url.html" . }}">{{ site.Params.contact.email }}</a>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Work">
+        <h2 class="label">Work</h2>
+        <ul>
+          {{- range $projects }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Studio">
+        <h2 class="label">Studio</h2>
+        <ul>
+          <li><a href="{{ "#services" | relURL }}">Services</a></li>
+          <li><a href="{{ "about/" | relURL }}">About</a></li>
+          <li><a href="{{ "contact/" | relURL }}">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Elsewhere">
+        <h2 class="label">Elsewhere</h2>
+        <ul>
+          {{- range site.Params.social }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }} {{ partial "icon.html" "external" }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__wordmark" aria-hidden="true">{{ partial "logo.html" "wordmark" }}</div>
+
+    <div class="site-footer__bottom">
+      <p>&copy; {{ now.Year }} {{ site.Copyright }}</p>
+      <p>Roblox is a trademark of Roblox Corporation. Atomic Horizon is an independent studio.</p>
+    </div>
+  </div>
+</footer>

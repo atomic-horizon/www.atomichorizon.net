@@ -1,19 +1,40 @@
 +++
-title = 'About Us'
+title = 'Studio'
+headline = 'The studio'
+description = 'Atomic Horizon is a remote game studio based in Texas. We build and run our own games on Roblox, and we build with partners.'
+teamTitle = 'The people you work with.'
+teamLead = 'Three co-founders, a producer, an art director, and a 3D modeler.'
+
+# "live" values are pulled from Roblox at build time; "fallback" is shown if Roblox can't be reached.
+[[facts]]
+  label = 'Based'
+  value = 'Texas, working remotely'
+[[facts]]
+  label = 'Platform'
+  value = 'Roblox'
+[[facts]]
+  label = 'Flagship'
+  value = 'Combat Arena, live since December 2023'
+[[facts]]
+  label = 'Community'
+  live = 'members'
+  fallback = '5.9M+'
+  suffix = 'members on Roblox'
+[[facts]]
+  label = 'Company'
+  value = 'Atomic Horizon LLC'
 +++
 
-Atomic Horizon is a Texas-based remote game studio developing projects on the Roblox platform.
+## What we do
 
-## Our Projects
+Atomic Horizon builds games for Roblox. We started with our own: Combat Arena launched in December 2023 and now counts {{< stat live="visits" of="combat-arena" fallback="400M+" >}} visits.
 
-### [Combat Arena](https://www.roblox.com/games/15694891095/Combat-Arena)
+Running a live game teaches you things that are hard to learn any other way: what keeps players coming back, how an economy behaves at scale, and what breaks when everyone shows up at once. We bring that to partner projects too, including [The Block]({{< relref "/projects/the-block" >}}), Roblox's venue for live events.
 
-A fast-paced, arcade-style first-person shooter set in arenas from around the world. Players compete across multiple game modes to earn coins, unlock weapons, collect cosmetics, and claim the Champion title. Combat Arena has accumulated over 212 million visits since launching in December 2023.
+## How we work
 
-### [Order](https://atomic-horizon.github.io/order/)
+We are a small team, and the people on the first call are the people who build the project. We write things down, share builds early, and say so when something is not working.
 
-Order is our open-source module-loader framework for Roblox. It powers the architecture behind Combat Arena and is freely available to any Roblox developer. Key features include cyclic dependency support, name-based module resolution, a customizable initialization pipeline, multi-place universe support, and built-in developer tooling. View the [documentation](https://atomic-horizon.github.io/order/docs/intro) or [API reference](https://atomic-horizon.github.io/order/api).
+## Open source
 
-## Our Team
-
-{{< roblox-team >}}
+[Order]({{< relref "/projects/order" >}}), the framework behind our games, is open source and free for any Roblox developer to use.

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="notfound">
+	<div class="wrap">
+		<p class="label">Error 404</p>
+		<h1 class="display notfound__code" aria-label="404">404</h1>
+		<p class="h2" style="margin-top:8px">This page broke.</p>
+		<p class="lead">The link is wrong or the page has moved. The work is still where you left it.</p>
+		<div class="hero__actions">
+			<a class="btn btn--primary" href="{{ "projects/" | relURL }}">See our work {{ partial "icon.html" "arrow" }}</a>
+			<a class="btn btn--ghost" href="{{ "" | relURL }}">Back to home</a>
+		</div>
+	</div>
+</section>
+{{ end }}

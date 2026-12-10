@@ -1,0 +1,48 @@
+{{ define "main" }}
+<header class="page-head page-head--alt">
+	<div class="wrap">
+		<p class="label">{{ .Params.label | default "Studio" }}</p>
+		<h1 class="page-head__title">{{ .Params.headline | default .Title }}</h1>
+		{{- with .Description }}
+		<p class="lead">{{ . }}</p>
+		{{- end }}
+	</div>
+</header>
+
+<section class="section">
+	<div class="wrap studio">
+		<div class="prose">
+			{{ .Content }}
+		</div>
+
+		{{- with .Params.facts }}
+		<aside aria-label="Studio facts">
+			<p class="label" style="margin-bottom:18px">At a glance</p>
+			<dl class="fact-list">
+				{{- range . }}
+				<div>
+					<dt>{{ .label }}</dt>
+					<dd>{{ partial "stat-value.html" (dict "stat" . "page" false) }}{{ with .suffix }} {{ . }}{{ end }}</dd>
+				</div>
+				{{- end }}
+			</dl>
+		</aside>
+		{{- end }}
+	</div>
+</section>
+
+<section class="section band--surface" aria-labelledby="team-title">
+	<div class="wrap">
+		<header class="section__head">
+			<p class="label">Team</p>
+			<h2 class="h2" id="team-title">{{ .Params.teamTitle | default "The people you work with." }}</h2>
+			{{- with .Params.teamLead }}
+			<p class="lead">{{ . }}</p>
+			{{- end }}
+		</header>
+		{{ partial "team.html" . }}
+	</div>
+</section>
+
+{{ partial "cta.html" . }}
+{{ end }}
