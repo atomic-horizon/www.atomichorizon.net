@@ -62,9 +62,13 @@
 			<p class="lead">{{ .lead }}</p>
 		</header>
 
-		<div class="services">
+		{{- /* Up to four services share one row; more wrap in rows of three. Medium screens use two columns. */ -}}
+		{{- $cols := 3 -}}
+		{{- if le (len .items) 4 -}}{{- $cols = len .items -}}{{- end -}}
+		{{- if lt $cols 1 -}}{{- $cols = 1 -}}{{- end }}
+		<div class="services" style="--service-cols:{{ $cols }}">
 			{{- range $i, $s := .items }}
-			<article class="service" data-reveal style="--i:{{ mod $i 3 }}">
+			<article class="service" data-reveal style="--i:{{ mod $i $cols }}">
 				<p class="service__index">{{ printf "%02d" (add $i 1) }}</p>
 				<h3 class="h3 service__title">{{ $s.title }}</h3>
 				<p class="service__text">{{ $s.text }}</p>

@@ -1092,9 +1092,10 @@ cite {
 }
 
 /* ---------- Services ---------- */
+/* The template sets --service-cols from the number of services. */
 .services {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--service-cols, 3), minmax(0, 1fr));
 	gap: 0 clamp(24px, 3vw, 48px);
 }
 
@@ -1126,7 +1127,7 @@ cite {
 	text-wrap: pretty;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
 	.services {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -1262,10 +1263,17 @@ cite {
 }
 
 /* ---------- Team ---------- */
+/* The template sets --team-cols from the number of people, so nobody is left alone on a row. */
 .team {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--team-cols, 5), minmax(0, 1fr));
 	gap: clamp(14px, 2vw, 24px);
+}
+
+@media (max-width: 1000px) {
+	.team {
+		grid-template-columns: repeat(var(--team-cols-md, 5), minmax(0, 1fr));
+	}
 }
 
 .member {

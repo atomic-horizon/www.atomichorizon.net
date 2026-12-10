@@ -1,0 +1,10 @@
+{{- /*
+  Returns the format processed images are written in.
+  WebP needed the extended edition before Hugo 0.171. From 0.171 every edition
+  can write it and hugo.IsExtended is deprecated, so only older versions ask it.
+*/ -}}
+{{- $fmt := "webp" -}}
+{{- if lt hugo.Version "0.171.0" -}}
+  {{- if not hugo.IsExtended -}}{{- $fmt = "jpg" -}}{{- end -}}
+{{- end -}}
+{{- return $fmt -}}

@@ -4,7 +4,7 @@ Source for [www.atomichorizon.net](https://www.atomichorizon.net/). It is a stat
 
 ## Run it locally
 
-You need Hugo extended 0.152 or newer (`brew install hugo` on macOS).
+You need Hugo 0.152 or newer (`brew install hugo` on macOS). On versions before 0.171 that has to be the extended edition; from 0.171 every edition works. The site is tested on 0.152, which the deploy uses, and on 0.172.
 
 ```sh
 hugo server

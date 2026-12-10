@@ -52,10 +52,6 @@ services:
       text: Content updates, economy tuning, and analytics after launch. We have kept our own game growing since 2023.
     - title: Systems and tooling
       text: Multiplayer systems, architecture, and developer tools. We wrote Order, the open-source framework our games run on.
-    - title: Avatar and commerce
-      text: Try-on, catalog, and storefront experiences built around Roblox avatars and the Marketplace.
-    - title: Art and world building
-      text: Environments, 3D modeling, and art direction from an in-house art team.
 
 reasons:
   label: Why Atomic
@@ -88,5 +84,5 @@ process:
 team:
   label: Team
   title: The people you work with.
-  lead: A remote studio based in Texas. Three co-founders, an art director, and a 3D modeler.
+  lead: A remote studio based in Texas. Three co-founders, a producer, an art director, and a 3D modeler.
 ---

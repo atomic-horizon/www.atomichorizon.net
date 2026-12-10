@@ -3,8 +3,7 @@
   Call with: dict "image" <resource> "alt" "" "sizes" "" "loading" "lazy|eager"
 */ -}}
 {{- $img := .image -}}
-{{- /* WebP needs Hugo extended. Fall back to JPEG on the standard edition. */ -}}
-{{- $fmt := cond hugo.IsExtended "webp" "jpg" -}}
+{{- $fmt := partial "image-format.html" . -}}
 {{- $full := $img -}}
 {{- if gt $img.Width 1200 -}}
   {{- $full = $img.Resize (printf "1200x %s q82" $fmt) -}}

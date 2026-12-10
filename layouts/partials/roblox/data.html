@@ -63,7 +63,7 @@
 {{- /* Team headshots */ -}}
 {{- $avatars := dict -}}
 {{- $userIds := slice -}}
-{{- range site.Data.team -}}{{- with .robloxId -}}{{- $userIds = $userIds | append (string .) -}}{{- end -}}{{- end -}}
+{{- range partial "team-data.html" . -}}{{- with .robloxId -}}{{- $userIds = $userIds | append (string .) -}}{{- end -}}{{- end -}}
 {{- if $userIds -}}
   {{- with partial "roblox/json.html" (printf "%s/v1/users/avatar-headshot?userIds=%s&size=420x420&format=Png&isCircular=false" $cfg.thumbnailsApi (delimit $userIds ",")) -}}
     {{- range .data -}}
