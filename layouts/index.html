@@ -9,7 +9,6 @@
 	<div class="hero__bg" aria-hidden="true"></div>
 	<div class="wrap">
 		<div class="hero__content">
-			<p class="label">{{ .label }}</p>
 			<h1 class="h1 hero__title">{{ .title }} <span class="accent">{{ .accent }}</span></h1>
 			<p class="lead hero__lead">{{ .lead | markdownify }}</p>
 			<div class="hero__actions">
@@ -37,8 +36,7 @@
 		<header class="section__head section__head--split">
 			<div>
 				<p class="label">{{ .label }}</p>
-				<h2 class="h2" id="work-title" style="margin-top:18px">{{ .title }}</h2>
-				<p class="lead" style="margin-top:20px">{{ .lead }}</p>
+				<h2 class="h2" id="work-title">{{ .title }}</h2>
 			</div>
 			<a class="link-arrow" href="{{ "projects/" | relURL }}">All work {{ partial "icon.html" "arrow" }}</a>
 		</header>
@@ -62,15 +60,10 @@
 			<p class="lead">{{ .lead }}</p>
 		</header>
 
-		{{- /* Up to four services share one row; more wrap in rows of three. Medium screens use two columns. */ -}}
-		{{- $cols := 3 -}}
-		{{- if le (len .items) 4 -}}{{- $cols = len .items -}}{{- end -}}
-		{{- if lt $cols 1 -}}{{- $cols = 1 -}}{{- end }}
-		<div class="services" style="--service-cols:{{ $cols }}">
+		<div class="services">
 			{{- range $i, $s := .items }}
-			<article class="service" data-reveal style="--i:{{ mod $i $cols }}">
-				<p class="service__index">{{ printf "%02d" (add $i 1) }}</p>
-				<h3 class="h3 service__title">{{ $s.title }}</h3>
+			<article class="service" data-reveal style="--i:{{ mod $i 2 }}">
+				<h3 class="h3 service__title"><span class="service__index">{{ printf "%02d" (add $i 1) }} /</span> {{ $s.title }}</h3>
 				<p class="service__text">{{ $s.text }}</p>
 			</article>
 			{{- end }}
@@ -79,66 +72,36 @@
 </section>
 {{- end }}
 
-{{- /* Why us */ -}}
-{{- with .Params.reasons }}
-<section class="section" id="why" aria-labelledby="why-title">
-	<div class="wrap split">
-		<header class="split__aside">
-			<p class="label">{{ .label }}</p>
-			<h2 class="h2" id="why-title">{{ .title }}</h2>
-			<p class="lead">{{ .lead }}</p>
-		</header>
-
-		<div class="reasons">
-			{{- range $i, $r := .items }}
-			<article class="reason" data-reveal>
-				<p class="reason__index">{{ printf "%02d" (add $i 1) }}</p>
-				<h3 class="h3">{{ $r.title }}</h3>
-				<p class="reason__text">{{ $r.text | markdownify }}</p>
-			</article>
-			{{- end }}
-		</div>
-	</div>
-</section>
-{{- end }}
-
-{{- /* Process */ -}}
-{{- with .Params.process }}
-<section class="section band--surface" id="process" aria-labelledby="process-title">
+{{- /* Studio */ -}}
+{{- with .Params.studio }}
+<section class="section" id="studio" aria-labelledby="studio-title">
 	<div class="wrap">
-		<header class="section__head">
-			<p class="label">{{ .label }}</p>
-			<h2 class="h2" id="process-title">{{ .title }}</h2>
-			<p class="lead">{{ .lead }}</p>
-		</header>
-
-		<ol class="steps">
-			{{- range $i, $s := .steps }}
-			<li class="step" data-reveal style="--i:{{ $i }}">
-				<p class="step__index">Step {{ printf "%02d" (add $i 1) }}</p>
-				<h3 class="h3 step__title">{{ $s.title }}</h3>
-				<p class="step__text">{{ $s.text }}</p>
-			</li>
-			{{- end }}
-		</ol>
-	</div>
-</section>
-{{- end }}
-
-{{- /* Team */ -}}
-{{- with .Params.team }}
-<section class="section" id="team" aria-labelledby="team-title">
-	<div class="wrap">
-		<header class="section__head section__head--split">
-			<div>
+		<div class="split">
+			<header class="split__aside" id="why">
 				<p class="label">{{ .label }}</p>
-				<h2 class="h2" id="team-title" style="margin-top:18px">{{ .title }}</h2>
-				<p class="lead" style="margin-top:20px">{{ .lead }}</p>
-			</div>
-			<a class="link-arrow" href="{{ "about/" | relURL }}">About the studio {{ partial "icon.html" "arrow" }}</a>
-		</header>
+				<h2 class="h2" id="studio-title">{{ .title }}</h2>
+				<p class="lead">{{ .lead }}</p>
+				<p class="lead">{{ .text }}</p>
+			</header>
 
-		{{ partial "team.html" . }}
+			<ol class="steps" id="process" aria-label="How we work">
+				{{- range $i, $s := .steps }}
+				<li class="step" data-reveal>
+					<span class="step__index">Step {{ printf "%02d" (add $i 1) }}</span>
+					<h3 class="h3">{{ $s.title }}</h3>
+					<p class="step__text">{{ $s.text }}</p>
+				</li>
+				{{- end }}
+			</ol>
+		</div>
+
+		<div id="team">
+			<header class="section__head section__head--split">
+				<h3 class="h2">{{ .teamTitle }}</h3>
+				<a class="link-arrow" href="{{ "about/" | relURL }}">About the studio {{ partial "icon.html" "arrow" }}</a>
+			</header>
+			{{ partial "team.html" . }}
+		</div>
 	</div>
 </section>
 {{- end }}

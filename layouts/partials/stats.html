@@ -5,7 +5,7 @@
 	{{- range . }}
 	<div class="stat">
 		<dt class="stat__label">{{ .label }}</dt>
-		<dd class="stat__value">{{ partial "stat-value.html" (dict "stat" . "page" $page) }}</dd>
+		<dd class="stat__value">{{ partial "stat-display.html" (dict "stat" . "page" $page) }}</dd>
 	</div>
 	{{- end }}
 </dl>

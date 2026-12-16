@@ -1,0 +1,4 @@
+{{- /* Keep prose values plain, but let large metrics use a lighter trailing plus. */ -}}
+{{- $value := string (partial "stat-value.html" .) -}}
+{{- strings.TrimSuffix "+" $value -}}
+{{- if strings.HasSuffix $value "+" }}<span class="stat__plus">+</span>{{ end -}}

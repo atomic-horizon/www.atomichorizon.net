@@ -20,7 +20,7 @@
         <li><a class="site-nav__link" href="{{ if .Page }}{{ .URL }}{{ else }}{{ strings.TrimPrefix "/" .URL | relURL }}{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
         {{- end }}
       </ul>
-      <a class="btn btn--primary site-nav__cta" href="{{ "contact/" | relURL }}">Start a project {{ partial "icon.html" "arrow" }}</a>
+      <a class="btn btn--primary site-nav__cta" href="{{ "contact/" | relURL }}">Start a project</a>
     </nav>
   </div>
 </header>

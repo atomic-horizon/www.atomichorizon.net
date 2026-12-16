@@ -1,9 +1,8 @@
 +++
 title = 'Studio'
 headline = 'The studio'
-description = 'Atomic Horizon is a remote game studio based in Texas. We build and run our own games on Roblox, and we build with partners.'
-teamTitle = 'The people you work with.'
-teamLead = 'Three co-founders, a producer, an art director, and a 3D modeler.'
+description = 'We build and run our own games on Roblox and work with partners on projects like The Block.'
+teamTitle = 'Meet the team.'
 
 # "live" values are pulled from Roblox at build time; "fallback" is shown if Roblox can't be reached.
 [[facts]]

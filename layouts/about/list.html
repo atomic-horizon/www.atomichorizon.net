@@ -34,11 +34,7 @@
 <section class="section band--surface" aria-labelledby="team-title">
 	<div class="wrap">
 		<header class="section__head">
-			<p class="label">Team</p>
-			<h2 class="h2" id="team-title">{{ .Params.teamTitle | default "The people you work with." }}</h2>
-			{{- with .Params.teamLead }}
-			<p class="lead">{{ . }}</p>
-			{{- end }}
+			<h2 class="h2" id="team-title">{{ .Params.teamTitle }}</h2>
 		</header>
 		{{ partial "team.html" . }}
 	</div>

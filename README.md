@@ -18,7 +18,7 @@ The first build downloads numbers and images from Roblox, so it needs a network 
 
 | What | Where |
 | --- | --- |
-| Home page copy (hero, services, reasons, process) | `content/_index.md` |
+| Home page copy (hero, services, studio, process) | `content/_index.md` |
 | Projects, one file each | `content/projects/` |
 | Studio page | `content/about/_index.md` |
 | Contact page | `content/contact.md` |
@@ -77,6 +77,8 @@ Nothing from Roblox is typed in by hand. On every build the site asks Roblox's p
 - avatar headshots for the team
 
 Images are downloaded, resized, and published with the site, so visitors never load anything from Roblox directly.
+
+Project cards use the cover and up to four more gallery images. The featured card cycles through them while it is in view. Other cards preview them on hover or keyboard focus. Visitors who prefer reduced motion see the covers only.
 
 Two things to know:
 

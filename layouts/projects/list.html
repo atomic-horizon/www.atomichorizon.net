@@ -13,11 +13,11 @@
 	<div class="wrap">
 		<div class="work-grid work-grid--two">
 			{{- range $i, $p := .RegularPages.ByWeight }}
-			{{ partial "project-card.html" (dict "page" $p "feature" false "index" (mod $i 2) "level" 2) }}
+			{{ partial "project-card.html" (dict "page" $p "feature" false "index" (mod $i 2) "level" 2 "sizes" "(min-width: 621px) 50vw, 100vw") }}
 			{{- end }}
 		</div>
 	</div>
 </section>
 
-{{ partial "cta.html" (dict "title" "Want yours on this list?" "text" "Tell us what you want to build on Roblox. We will tell you how we would approach it, what it takes, and whether we are the right team for it.") }}
+{{ partial "cta.html" (dict "title" "Want yours on this list?") }}
 {{ end }}
