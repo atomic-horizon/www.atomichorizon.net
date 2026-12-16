@@ -5,9 +5,8 @@ description: "Atomic Horizon is a Roblox game studio and development partner. We
 # Everything on the home page is edited here. Layout lives in layouts/index.html.
 
 hero:
-  label: Roblox game studio and development partner
-  title: Roblox games people
-  accent: come back to.
+  title: Roblox games
+  accent: people come back to.
   lead: "Atomic Horizon is the studio behind **Combat Arena** and a development partner on Roblox's **The Block**. We design, build, and run experiences for brands, IP holders, and platform teams."
   note:
     label: New
@@ -37,52 +36,34 @@ proof:
 work:
   label: Selected work
   title: Live on Roblox right now.
-  lead: Our own games and the work we do with partners. The numbers on this site come from Roblox each time it is published.
 
 services:
   label: Services
   title: What we do.
-  lead: Bring us in for a full build, or for the part your team is missing.
+  lead: We take our own Roblox games from the first playable prototype through launch and years of updates. Bring us in for the full build or for the part your team is missing.
   items:
-    - title: Full game development
-      text: Design, engineering, art, and UI from first prototype to launch, for original games and partner projects.
-    - title: Live events and brand experiences
-      text: Shows, premieres, and launches built for a live crowd, and for the moment everyone arrives at once.
-    - title: Live operations
-      text: Content updates, economy tuning, and analytics after launch. We have kept our own game growing since 2023.
-    - title: Systems and tooling
-      text: Multiplayer systems, architecture, and developer tools. We wrote Order, the open-source framework our games run on.
+    - title: Full Game Development
+      text: We prototype the core idea, then bring the art, interface, and multiplayer systems together in a game you can play as we build.
+    - title: Live Events & Brand Experiences
+      text: We build venues for shows, premieres, and product launches, with ways for fans to join in and collect exclusive items.
+    - title: Live Operations
+      text: We plan updates, tune rewards, and track how players respond so we can decide what to change next.
+    - title: Systems & Tooling
+      text: We build multiplayer systems and developer tools, including Order, the open-source framework behind Combat Arena.
 
-reasons:
-  label: Why Atomic
-  title: A studio that runs its own games.
-  lead: Most of what we know comes from operating Combat Arena every day. That experience goes into every partner project.
-  items:
-    - title: We live with our own decisions
-      text: Combat Arena has been live since December 2023. What we recommend to partners is what has worked with our own players.
-    - title: Trusted on Roblox's own stage
-      text: We work with Roblox on The Block, its venue for live events with artists, creators, and brands.
-    - title: Engineering you can inspect
-      text: "Order, the framework behind our games, is open source. You can read how we build before the first call."
-    - title: A small senior team
-      text: You work directly with the people building your project, from the first call to launch.
-
-process:
-  label: How it works
-  title: From first call to live ops.
-  lead: Every project is different, but most follow the same four steps.
+studio:
+  label: The studio
+  title: We’ve run Combat Arena since 2023.
+  lead: How many coins should a match pay out? Too few and a new player might leave before their first unlock. Too many and someone who plays every night soon runs out of things to earn.
+  text: We make calls like that every time we update Combat Arena. When we build with you, we think about a player’s hundredth match while we’re still working on their first.
   steps:
-    - title: Scope
-      text: We talk through the goal, the audience, and the constraints. You get a written proposal with scope, timeline, and cost.
-    - title: Prototype
-      text: We build the core of the experience first and get it in front of players early, while it is still cheap to change.
-    - title: Build
-      text: Production runs in short milestones, each ending in a build you can play and review.
-    - title: Launch and operate
-      text: We support the launch, watch the numbers, and either run live operations or hand over to your team.
-
-team:
-  label: Team
-  title: The people you work with.
-  lead: A remote studio based in Texas. Three co-founders, a producer, an art director, and a 3D modeler.
+    - title: Plan the first session
+      text: We talk through what players will do together. For a concert on The Block, that might mean deciding how fans can join in during a song. Once we agree on what’s essential for launch, we put the scope, timeline, and cost in writing.
+    - title: Play the rough version
+      text: We build just enough to try the idea with players. We watch where they hesitate, what they figure out on their own, and whether they want another go.
+    - title: Review each build together
+      text: You get a playable version at each milestone. The people on the first call are the ones building your game, so you can point out what feels off and decide together what to change.
+    - title: Plan the first update
+      text: Once the game is live, we look at where people leave and who comes back. That helps us pick the first fixes and updates, whether we keep running the game or hand it over to your team.
+  teamTitle: Meet the team.
 ---

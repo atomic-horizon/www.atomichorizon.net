@@ -12,6 +12,7 @@ params:
   # Used for <meta name="description"> and social cards when a page has none.
   description: "Atomic Horizon is a Roblox game studio and development partner. We built Combat Arena and work with partners to design, build, and run experiences on Roblox."
   tagline: Roblox game studio and development partner.
+  footerBlurb: Atomic Horizon is an experienced Roblox game studio and development partner.
   themeColor: "#181818"
   # Social card image, relative to /static.
   ogImage: og.jpg

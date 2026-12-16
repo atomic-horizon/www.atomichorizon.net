@@ -1,27 +1,42 @@
-{{- /* Call with: dict "page" <project> "feature" <bool> "index" <int> "level" <heading level, default 3> */ -}}
+{{- /* Call with: dict "page" <project> "feature" <bool> "index" <int> "level" <heading level, default 3> "sizes" <optional image sizes> */ -}}
 {{- $p := .page -}}
 {{- $h := printf "h%d" (int (.level | default 3)) -}}
 {{- $images := partialCached "project-images.html" $p $p.Path -}}
+{{- $sizes := .sizes | default "(min-width: 961px) 33vw, (min-width: 621px) 50vw, 100vw" -}}
+{{- if .feature -}}{{- $sizes = "(min-width: 961px) 60vw, 100vw" -}}{{- end -}}
 {{- $cover := false -}}
 {{- with $images -}}{{- $cover = index . 0 -}}{{- end -}}
 <article class="card{{ if .feature }} card--feature{{ end }}" data-reveal style="--i:{{ .index | default 0 }}">
 	<div class="card__media media{{ if not $cover }} media--placeholder{{ end }}{{ if eq $p.Params.coverFit "contain" }} media--contain{{ end }}"{{ with $p.Params.coverBackground }} style="--media-bg:{{ . }}"{{ end }}>
 		{{- with $cover }}
-		{{ partial "image.html" (dict "image" . "alt" (printf "%s on Roblox" $p.Title) "sizes" (cond $.feature "(min-width: 960px) 60vw, 100vw" "(min-width: 960px) 33vw, (min-width: 620px) 50vw, 100vw")) }}
+		{{ partial "image.html" (dict "image" . "alt" $p.Title "sizes" $sizes) }}
+		{{- /* Defer extra shots until the preview starts. The full gallery lives on the project page. */}}
+		{{- with first 4 (after 1 $images) }}
+		<template data-preview>
+			{{- range . }}
+			{{ partial "image.html" (dict "image" . "alt" "" "sizes" $sizes) }}
+			{{- end }}
+		</template>
+		{{- if $.feature }}
+		<button type="button" class="card__toggle" hidden aria-label="Pause slideshow">
+			{{ partial "icon.html" "pause" }}{{ partial "icon.html" "play" }}
+		</button>
+		{{- end }}
+		{{- end }}
 		{{- else }}
 		{{ partial "logo.html" "mark" }}
 		{{- end }}
+		{{- with $p.Params.badge }}
+		<span class="tag card__tag">{{ . }}</span>
+		{{- end }}
 	</div>
-	{{- with $p.Params.badge }}
-	<span class="tag card__tag">{{ . }}</span>
-	{{- end }}
 	<div class="card__body">
 		{{ printf "<%s class=\"card__title\">" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a> {{ partial "icon.html" "arrow" }}{{ printf "</%s>" $h | safeHTML }}
 		<p class="card__text">{{ $p.Description }}</p>
 		{{- with $p.Params.stats }}
 		<p class="card__meta">
 			{{- range first 3 . }}
-			<span><b>{{ partial "stat-value.html" (dict "stat" . "page" $p) }}</b> {{ .label }}</span>
+			<span><b>{{ partial "stat-display.html" (dict "stat" . "page" $p) }}</b> {{ .label }}</span>
 			{{- end }}
 		</p>
 		{{- end }}
